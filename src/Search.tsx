@@ -106,7 +106,7 @@ export default function Search({ query, index, still, onHome, onOpen, onQuery }:
           <form className="mx-auto mt-7 max-w-xl"
             onSubmit={(e) => { e.preventDefault(); if (input.trim()) onQuery(input.trim()); }}>
             <label className="sr-only" htmlFor="word-search">Search words</label>
-            <div className="gloss-sheen rim-glow flex items-center gap-3 rounded-full bg-surface/60 py-2 pr-2 pl-6 backdrop-blur-md">
+            <div className="gloss-sheen rim-glow flex items-center gap-3 rounded-full bg-surface/88 py-2 pr-2 pl-6">
               <input id="word-search" value={input} autoFocus
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="mercy · الرحمن · رحمت"
@@ -145,7 +145,7 @@ export default function Search({ query, index, still, onHome, onOpen, onQuery }:
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ ...springSoft, delay: Math.min(i, 10) * 0.04 }}
                 onClick={() => onOpen(r.surah, r.verse, r.word.pos)}
-                className="gloss-sheen rim-glow group block w-full rounded-2xl bg-surface/55 px-5 py-4 text-left backdrop-blur-md transition hover:bg-panel/65"
+                className="gloss-sheen rim-glow group block w-full rounded-2xl bg-surface/85 px-5 py-4 text-left transition hover:bg-panel/65"
                 aria-label={`Open ${r.word.translit} at ${r.surah}:${r.verse}`}
               >
                 <span className="flex items-start justify-between gap-4">

@@ -119,7 +119,7 @@ export default function Reader(props: ReaderProps) {
                 </span>
                 <span className="mt-1 block h-px w-full bg-gradient-to-r from-transparent via-gold/80 to-transparent" />
               </button>
-              <div className="gloss-sheen rim-glow ml-2 flex rounded-full bg-surface/60 p-1 backdrop-blur"
+              <div className="gloss-sheen rim-glow ml-2 flex rounded-full bg-surface/88 p-1"
                 role="group" aria-label="Translation language">
                 {([["both", "Urdu + English"], ["ur", "Urdu"], ["en", "English"]] as const).map(([value, label]) => (
                   <button key={value} onClick={() => props.onTranslation(value)}

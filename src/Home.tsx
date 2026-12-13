@@ -100,7 +100,7 @@ export default function Home(props: HomeProps) {
 
           {/* coverage + continue */}
           <div className="mx-auto mt-12 grid max-w-3xl gap-3 sm:grid-cols-2">
-            <div className="gloss-sheen rim-glow rounded-2xl bg-surface/55 px-6 py-5 backdrop-blur-md">
+            <div className="gloss-sheen rim-glow rounded-2xl bg-surface/85 px-6 py-5">
               <p className="micro-label text-sage">Words opened</p>
               <p className="font-display mt-2 text-3xl text-ivory">
                 {opened.size.toLocaleString()}
@@ -121,7 +121,7 @@ export default function Home(props: HomeProps) {
 
             {last && lastMeta ? (
               <button onClick={props.onContinue}
-                className="gloss-sheen rim-glow group rounded-2xl bg-surface/55 px-6 py-5 text-left backdrop-blur-md transition hover:bg-panel/60">
+                className="gloss-sheen rim-glow group rounded-2xl bg-surface/85 px-6 py-5 text-left transition hover:bg-panel/60">
                 <p className="micro-label text-gold">Continue reading</p>
                 <p className="mt-2 flex items-baseline justify-between gap-3">
                   <span className="font-display text-2xl text-ivory group-hover:text-gold">
@@ -135,7 +135,7 @@ export default function Home(props: HomeProps) {
               </button>
             ) : (
               <button onClick={() => props.onOpenSurah(1)}
-                className="gloss-sheen rim-glow group rounded-2xl bg-surface/55 px-6 py-5 text-left backdrop-blur-md transition hover:bg-panel/60">
+                className="gloss-sheen rim-glow group rounded-2xl bg-surface/85 px-6 py-5 text-left transition hover:bg-panel/60">
                 <p className="micro-label text-gold">Begin</p>
                 <p className="mt-2 flex items-baseline justify-between gap-3">
                   <span className="font-display text-2xl text-ivory group-hover:text-gold">
@@ -153,7 +153,7 @@ export default function Home(props: HomeProps) {
           {/* search */}
           <div className="mx-auto mt-8 max-w-3xl">
             <label className="sr-only" htmlFor="surah-filter">Search surahs or words</label>
-            <div className="gloss-sheen rim-glow flex items-center gap-3 rounded-full bg-surface/60 py-2 pr-2 pl-6 backdrop-blur-md">
+            <div className="gloss-sheen rim-glow flex items-center gap-3 rounded-full bg-surface/88 py-2 pr-2 pl-6">
               <input
                 id="surah-filter"
                 value={filter}
@@ -186,7 +186,7 @@ export default function Home(props: HomeProps) {
               const meta = index.find((x) => x.n === s);
               return (
                 <button key={`${s}:${v}`} onClick={() => props.onOpenBookmark(s, v)}
-                  className="gloss-sheen rim-glow rounded-full bg-surface/60 px-4 py-2 text-sm text-ivory/90 backdrop-blur transition hover:text-gold">
+                  className="gloss-sheen rim-glow rounded-full bg-surface/88 px-4 py-2 text-sm text-ivory/90 transition hover:text-gold">
                   <span className="text-gold">◆</span> {meta?.nameEn ?? `Surah ${s}`} {s}:{v}
                 </button>
               );
@@ -218,7 +218,7 @@ export default function Home(props: HomeProps) {
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ ...springSoft, delay: Math.min(i % 9, 6) * 0.04 }}
                 onClick={() => props.onOpenSurah(s.n)}
-                className="gloss-sheen rim-glow group relative overflow-hidden rounded-2xl bg-surface/55 px-5 py-4 text-left backdrop-blur-md transition hover:bg-panel/65"
+                className="gloss-sheen rim-glow group relative overflow-hidden rounded-2xl bg-surface/85 px-5 py-4 text-left transition hover:bg-panel/65"
                 aria-label={`Open surah ${s.n}, ${s.nameEn}, ${s.meaning}`}
               >
                 <img src={`/assets/space/${spaceForSurah(s.n)}.jpg`} alt="" draggable={false}

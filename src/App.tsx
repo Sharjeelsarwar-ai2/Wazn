@@ -297,7 +297,7 @@ function SourcesModal({ onClose }: { onClose: () => void }) {
   return (
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-md"
+      className="fixed inset-0 z-50 overflow-y-auto bg-black/70"
       onClick={onClose} role="dialog" aria-modal="true" aria-label="Sources and credits"
     >
       <motion.div
@@ -305,7 +305,7 @@ function SourcesModal({ onClose }: { onClose: () => void }) {
         animate={{ opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)" }}
         exit={{ opacity: 0, y: 44, rotateX: 5, filter: "blur(6px)" }}
         transition={springSoft}
-        className="gloss-sheen rim-glow relative mx-auto my-10 w-[min(92vw,42rem)] overflow-hidden rounded-3xl bg-surface/90 px-7 py-8 backdrop-blur-xl sm:px-10"
+        className="gloss-sheen rim-glow relative mx-auto my-10 w-[min(92vw,42rem)] overflow-hidden rounded-3xl bg-surface/95 px-7 py-8 sm:px-10"
         onClick={(e) => e.stopPropagation()}
       >
         <SpaceBackdrop image="galaxy" still={false} opacity={0.22} />

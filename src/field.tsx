@@ -18,15 +18,15 @@ export const IVORY = "#f5efe0";
 export const makeRise = (delay = 0, depth = 0): Variants => ({
   enter: (dir: number) => ({
     opacity: 0, x: dir * -54, y: 22, z: depth - 130,
-    rotateX: 9, filter: "blur(6px)",
+    rotateX: 9,
   }),
   center: {
-    opacity: 1, x: 0, y: 0, z: depth, rotateX: 0, filter: "blur(0px)",
+    opacity: 1, x: 0, y: 0, z: depth, rotateX: 0,
     transition: { ...spring, delay },
   },
   exit: (dir: number) => ({
     opacity: 0, x: dir * 54, y: -16, z: depth - 160,
-    rotateX: -7, filter: "blur(6px)", transition: springExit,
+    rotateX: -7, transition: springExit,
   }),
 });
 
