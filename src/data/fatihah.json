@@ -1,0 +1,722 @@
+{
+ "surah": {
+  "number": 1,
+  "nameArabic": "ٱلْفَاتِحَة",
+  "nameEn": "Al-Fatihah",
+  "meaning": "The Opener",
+  "revelation": "Makki",
+  "ayahs": 7,
+  "audio": "https://download.quranicaudio.com/qdc/mishari_al_afasy/murattal/1.mp3",
+  "reciter": "Mishari Rashid al-Afasy"
+ },
+ "verses": [
+  {
+   "key": "1:1",
+   "number": 1,
+   "words": [
+    {
+     "id": "1:1:1",
+     "position": 1,
+     "arabic": "بِسْمِ",
+     "transliteration": "bis'mi",
+     "glossEn": "In (the) name",
+     "glossUr": "ساتھ نام",
+     "audio": "https://audio.qurancdn.com/wbw/001_001_001.mp3",
+     "root": [
+      "س",
+      "م",
+      "و"
+     ],
+     "rootMeaning": "to be high / a name that raises its bearer",
+     "morphology": "Noun (ism), genitive — preceded by the preposition bi- (in/with)",
+     "segments": [
+      {
+       "text": "بِ",
+       "kind": "prefix"
+      },
+      {
+       "text": "سْمِ",
+       "kind": "stem"
+      }
+     ]
+    },
+    {
+     "id": "1:1:2",
+     "position": 2,
+     "arabic": "ٱللَّهِ",
+     "transliteration": "l-lahi",
+     "glossEn": "(of) Allah",
+     "glossUr": "اللہ کے",
+     "audio": "https://audio.qurancdn.com/wbw/001_001_002.mp3",
+     "root": null,
+     "rootMeaning": "The proper name of God",
+     "morphology": "Proper noun, genitive",
+     "segments": [
+      {
+       "text": "ٱللَّهِ",
+       "kind": "stem"
+      }
+     ]
+    },
+    {
+     "id": "1:1:3",
+     "position": 3,
+     "arabic": "ٱلرَّحْمَـٰنِ",
+     "transliteration": "l-raḥmāni",
+     "glossEn": "the Most Gracious",
+     "glossUr": "جو بے حد مہربان ہے",
+     "audio": "https://audio.qurancdn.com/wbw/001_001_003.mp3",
+     "root": [
+      "ر",
+      "ح",
+      "م"
+     ],
+     "rootMeaning": "mercy, compassion, the womb",
+     "morphology": "Adjective, intensive pattern faʿlān — mercy encompassing all creation",
+     "segments": [
+      {
+       "text": "ٱلرَّحْمَـٰنِ",
+       "kind": "stem"
+      }
+     ]
+    },
+    {
+     "id": "1:1:4",
+     "position": 4,
+     "arabic": "ٱلرَّحِيمِ",
+     "transliteration": "l-raḥīmi",
+     "glossEn": "the Most Merciful",
+     "glossUr": "بار بار رحم فرمانے والا ہے",
+     "audio": "https://audio.qurancdn.com/wbw/001_001_004.mp3",
+     "root": [
+      "ر",
+      "ح",
+      "م"
+     ],
+     "rootMeaning": "mercy, compassion, the womb",
+     "morphology": "Adjective, pattern faʿīl — mercy continually bestowed",
+     "segments": [
+      {
+       "text": "ٱلرَّحِيمِ",
+       "kind": "stem"
+      }
+     ]
+    }
+   ],
+   "translationEn": "In the name of Allāh, the Entirely Merciful, the Especially Merciful.",
+   "translationUr": "شروع الله کا نام لے کر جو بڑا مہربان نہایت رحم والا ہے"
+  },
+  {
+   "key": "1:2",
+   "number": 2,
+   "words": [
+    {
+     "id": "1:2:1",
+     "position": 1,
+     "arabic": "ٱلْحَمْدُ",
+     "transliteration": "al-ḥamdu",
+     "glossEn": "All praises and thanks",
+     "glossUr": "سب تعریف",
+     "audio": "https://audio.qurancdn.com/wbw/001_002_001.mp3",
+     "root": [
+      "ح",
+      "م",
+      "د"
+     ],
+     "rootMeaning": "praise with love and gratitude",
+     "morphology": "Noun, nominative — definite with al-",
+     "segments": [
+      {
+       "text": "ٱلْحَمْدُ",
+       "kind": "stem"
+      }
+     ]
+    },
+    {
+     "id": "1:2:2",
+     "position": 2,
+     "arabic": "لِلَّهِ",
+     "transliteration": "lillahi",
+     "glossEn": "(be) to Allah",
+     "glossUr": "اللہ کے لیے ہے",
+     "audio": "https://audio.qurancdn.com/wbw/001_002_002.mp3",
+     "root": null,
+     "rootMeaning": "The proper name of God",
+     "morphology": "Preposition li- (for/to) + proper noun, genitive",
+     "segments": [
+      {
+       "text": "لِ",
+       "kind": "prefix"
+      },
+      {
+       "text": "لَّهِ",
+       "kind": "stem"
+      }
+     ]
+    },
+    {
+     "id": "1:2:3",
+     "position": 3,
+     "arabic": "رَبِّ",
+     "transliteration": "rabbi",
+     "glossEn": "the Lord",
+     "glossUr": "جو رب ہے",
+     "audio": "https://audio.qurancdn.com/wbw/001_002_003.mp3",
+     "root": [
+      "ر",
+      "ب",
+      "ب"
+     ],
+     "rootMeaning": "to own, nurture, sustain and bring to maturity",
+     "morphology": "Noun, genitive — the One who owns and rears all things",
+     "segments": [
+      {
+       "text": "رَبِّ",
+       "kind": "stem"
+      }
+     ]
+    },
+    {
+     "id": "1:2:4",
+     "position": 4,
+     "arabic": "ٱلْعَـٰلَمِينَ",
+     "transliteration": "l-ʿālamīna",
+     "glossEn": "of the universe",
+     "glossUr": "تمام جہانوں کا",
+     "audio": "https://audio.qurancdn.com/wbw/001_002_004.mp3",
+     "root": [
+      "ع",
+      "ل",
+      "م"
+     ],
+     "rootMeaning": "a sign; to know — the worlds are signs of their Maker",
+     "morphology": "Noun, masculine plural, genitive",
+     "segments": [
+      {
+       "text": "ٱلْعَـٰلَمِينَ",
+       "kind": "stem"
+      }
+     ]
+    }
+   ],
+   "translationEn": "[All] praise is [due] to Allāh, Lord of the worlds -",
+   "translationUr": "سب طرح کی تعریف خدا ہی کو (سزاوار) ہے جو تمام مخلوقات کا پروردگار ہے"
+  },
+  {
+   "key": "1:3",
+   "number": 3,
+   "words": [
+    {
+     "id": "1:3:1",
+     "position": 1,
+     "arabic": "ٱلرَّحْمَـٰنِ",
+     "transliteration": "al-raḥmāni",
+     "glossEn": "The Most Gracious",
+     "glossUr": "جو بہت مہربان",
+     "audio": "https://audio.qurancdn.com/wbw/001_003_001.mp3",
+     "root": [
+      "ر",
+      "ح",
+      "م"
+     ],
+     "rootMeaning": "mercy, compassion, the womb",
+     "morphology": "Adjective, intensive pattern faʿlān",
+     "segments": [
+      {
+       "text": "ٱلرَّحْمَـٰنِ",
+       "kind": "stem"
+      }
+     ]
+    },
+    {
+     "id": "1:3:2",
+     "position": 2,
+     "arabic": "ٱلرَّحِيمِ",
+     "transliteration": "l-raḥīmi",
+     "glossEn": "the Most Merciful",
+     "glossUr": "بار بار رحم فرمانے والا ہے",
+     "audio": "https://audio.qurancdn.com/wbw/001_003_002.mp3",
+     "root": [
+      "ر",
+      "ح",
+      "م"
+     ],
+     "rootMeaning": "mercy, compassion, the womb",
+     "morphology": "Adjective, pattern faʿīl",
+     "segments": [
+      {
+       "text": "ٱلرَّحِيمِ",
+       "kind": "stem"
+      }
+     ]
+    }
+   ],
+   "translationEn": "The Entirely Merciful, the Especially Merciful,",
+   "translationUr": "بڑا مہربان نہایت رحم والا"
+  },
+  {
+   "key": "1:4",
+   "number": 4,
+   "words": [
+    {
+     "id": "1:4:1",
+     "position": 1,
+     "arabic": "مَـٰلِكِ",
+     "transliteration": "māliki",
+     "glossEn": "(The) Master",
+     "glossUr": "مالک ہے",
+     "audio": "https://audio.qurancdn.com/wbw/001_004_001.mp3",
+     "root": [
+      "م",
+      "ل",
+      "ك"
+     ],
+     "rootMeaning": "to own, possess, rule",
+     "morphology": "Active participle, pattern fāʿil — Owner/Master",
+     "segments": [
+      {
+       "text": "مَـٰلِكِ",
+       "kind": "stem"
+      }
+     ]
+    },
+    {
+     "id": "1:4:2",
+     "position": 2,
+     "arabic": "يَوْمِ",
+     "transliteration": "yawmi",
+     "glossEn": "(of the) Day",
+     "glossUr": "دن کا",
+     "audio": "https://audio.qurancdn.com/wbw/001_004_002.mp3",
+     "root": [
+      "ي",
+      "و",
+      "م"
+     ],
+     "rootMeaning": "a day, a period of time",
+     "morphology": "Noun, genitive",
+     "segments": [
+      {
+       "text": "يَوْمِ",
+       "kind": "stem"
+      }
+     ]
+    },
+    {
+     "id": "1:4:3",
+     "position": 3,
+     "arabic": "ٱلدِّينِ",
+     "transliteration": "l-dīni",
+     "glossEn": "(of the) Judgment",
+     "glossUr": "بدلے کے",
+     "audio": "https://audio.qurancdn.com/wbw/001_004_003.mp3",
+     "root": [
+      "د",
+      "ي",
+      "ن"
+     ],
+     "rootMeaning": "requital, judgement, recompense",
+     "morphology": "Noun, genitive — definite with al-",
+     "segments": [
+      {
+       "text": "ٱلدِّينِ",
+       "kind": "stem"
+      }
+     ]
+    }
+   ],
+   "translationEn": "Sovereign of the Day of Recompense.",
+   "translationUr": "انصاف کے دن کا حاکم"
+  },
+  {
+   "key": "1:5",
+   "number": 5,
+   "words": [
+    {
+     "id": "1:5:1",
+     "position": 1,
+     "arabic": "إِيَّاكَ",
+     "transliteration": "iyyāka",
+     "glossEn": "You Alone",
+     "glossUr": "صرف تیری",
+     "audio": "https://audio.qurancdn.com/wbw/001_005_001.mp3",
+     "root": null,
+     "rootMeaning": "Detached object pronoun — You alone (emphatic)",
+     "morphology": "Pronoun, accusative — placed first for exclusivity",
+     "segments": [
+      {
+       "text": "إِيَّاكَ",
+       "kind": "stem"
+      }
+     ]
+    },
+    {
+     "id": "1:5:2",
+     "position": 2,
+     "arabic": "نَعْبُدُ",
+     "transliteration": "naʿbudu",
+     "glossEn": "we worship",
+     "glossUr": "ہم عبادت کرتے ہیں",
+     "audio": "https://audio.qurancdn.com/wbw/001_005_002.mp3",
+     "root": [
+      "ع",
+      "ب",
+      "د"
+     ],
+     "rootMeaning": "to worship, serve, obey with humility",
+     "morphology": "Verb, present tense, 1st person plural — we worship",
+     "segments": [
+      {
+       "text": "نَ",
+       "kind": "prefix"
+      },
+      {
+       "text": "عْبُدُ",
+       "kind": "stem"
+      }
+     ]
+    },
+    {
+     "id": "1:5:3",
+     "position": 3,
+     "arabic": "وَإِيَّاكَ",
+     "transliteration": "wa-iyyāka",
+     "glossEn": "and You Alone",
+     "glossUr": "اور صرف تجھ سے",
+     "audio": "https://audio.qurancdn.com/wbw/001_005_003.mp3",
+     "root": null,
+     "rootMeaning": "Detached object pronoun — and You alone",
+     "morphology": "Conjunction wa- (and) + pronoun, accusative",
+     "segments": [
+      {
+       "text": "وَ",
+       "kind": "prefix"
+      },
+      {
+       "text": "إِيَّاكَ",
+       "kind": "stem"
+      }
+     ]
+    },
+    {
+     "id": "1:5:4",
+     "position": 4,
+     "arabic": "نَسْتَعِينُ",
+     "transliteration": "nastaʿīnu",
+     "glossEn": "we ask for help",
+     "glossUr": "ہم مدد چاہتے ہیں",
+     "audio": "https://audio.qurancdn.com/wbw/001_005_004.mp3",
+     "root": [
+      "ع",
+      "و",
+      "ن"
+     ],
+     "rootMeaning": "help, assistance, support",
+     "morphology": "Verb, form X (istafʿala) present, 1st plural — we seek help",
+     "segments": [
+      {
+       "text": "نَسْتَ",
+       "kind": "prefix"
+      },
+      {
+       "text": "عِينُ",
+       "kind": "stem"
+      }
+     ]
+    }
+   ],
+   "translationEn": "It is You we worship and You we ask for help.",
+   "translationUr": "(اے پروردگار) ہم تیری ہی عبادت کرتے ہیں اور تجھ ہی سے مدد مانگتے ہیں"
+  },
+  {
+   "key": "1:6",
+   "number": 6,
+   "words": [
+    {
+     "id": "1:6:1",
+     "position": 1,
+     "arabic": "ٱهْدِنَا",
+     "transliteration": "ih'dinā",
+     "glossEn": "Guide us",
+     "glossUr": "دکھا ہم کو",
+     "audio": "https://audio.qurancdn.com/wbw/001_006_001.mp3",
+     "root": [
+      "ه",
+      "د",
+      "ي"
+     ],
+     "rootMeaning": "to guide, show the way gently",
+     "morphology": "Verb, imperative — guide! + suffix -nā (us)",
+     "segments": [
+      {
+       "text": "ٱهْدِ",
+       "kind": "stem"
+      },
+      {
+       "text": "نَا",
+       "kind": "suffix"
+      }
+     ]
+    },
+    {
+     "id": "1:6:2",
+     "position": 2,
+     "arabic": "ٱلصِّرَٰطَ",
+     "transliteration": "l-ṣirāṭa",
+     "glossEn": "(to) the path",
+     "glossUr": "راستہ",
+     "audio": "https://audio.qurancdn.com/wbw/001_006_002.mp3",
+     "root": [
+      "ص",
+      "ر",
+      "ط"
+     ],
+     "rootMeaning": "a clear, open road",
+     "morphology": "Noun, accusative — definite with al-",
+     "segments": [
+      {
+       "text": "ٱلصِّرَٰطَ",
+       "kind": "stem"
+      }
+     ]
+    },
+    {
+     "id": "1:6:3",
+     "position": 3,
+     "arabic": "ٱلْمُسْتَقِيمَ",
+     "transliteration": "l-mus'taqīma",
+     "glossEn": "the straight",
+     "glossUr": "سیدھا",
+     "audio": "https://audio.qurancdn.com/wbw/001_006_003.mp3",
+     "root": [
+      "ق",
+      "و",
+      "م"
+     ],
+     "rootMeaning": "to stand upright, be straight and firm",
+     "morphology": "Active participle, form X — the perfectly straight",
+     "segments": [
+      {
+       "text": "ٱلْمُسْتَقِيمَ",
+       "kind": "stem"
+      }
+     ]
+    }
+   ],
+   "translationEn": "Guide us to the straight path -",
+   "translationUr": "ہم کو سیدھے رستے چلا"
+  },
+  {
+   "key": "1:7",
+   "number": 7,
+   "words": [
+    {
+     "id": "1:7:1",
+     "position": 1,
+     "arabic": "صِرَٰطَ",
+     "transliteration": "ṣirāṭa",
+     "glossEn": "(The) path",
+     "glossUr": "راستہ",
+     "audio": "https://audio.qurancdn.com/wbw/001_007_001.mp3",
+     "root": [
+      "ص",
+      "ر",
+      "ط"
+     ],
+     "rootMeaning": "a clear, open road",
+     "morphology": "Noun, accusative",
+     "segments": [
+      {
+       "text": "صِرَٰطَ",
+       "kind": "stem"
+      }
+     ]
+    },
+    {
+     "id": "1:7:2",
+     "position": 2,
+     "arabic": "ٱلَّذِينَ",
+     "transliteration": "alladhīna",
+     "glossEn": "(of) those",
+     "glossUr": "ان لوگوں کا",
+     "audio": "https://audio.qurancdn.com/wbw/001_007_002.mp3",
+     "root": null,
+     "rootMeaning": "Relative pronoun — those who",
+     "morphology": "Relative pronoun, masculine plural",
+     "segments": [
+      {
+       "text": "ٱلَّذِينَ",
+       "kind": "stem"
+      }
+     ]
+    },
+    {
+     "id": "1:7:3",
+     "position": 3,
+     "arabic": "أَنْعَمْتَ",
+     "transliteration": "anʿamta",
+     "glossEn": "You have bestowed (Your) Favors",
+     "glossUr": "انعام کیا تو نے",
+     "audio": "https://audio.qurancdn.com/wbw/001_007_003.mp3",
+     "root": [
+      "ن",
+      "ع",
+      "م"
+     ],
+     "rootMeaning": "favour, blessing, ease",
+     "morphology": "Verb, past tense, 2nd person singular — You bestowed favour",
+     "segments": [
+      {
+       "text": "أَنْعَمْ",
+       "kind": "stem"
+      },
+      {
+       "text": "تَ",
+       "kind": "suffix"
+      }
+     ]
+    },
+    {
+     "id": "1:7:4",
+     "position": 4,
+     "arabic": "عَلَيْهِمْ",
+     "transliteration": "ʿalayhim",
+     "glossEn": "on them",
+     "glossUr": "اوپر ان کے",
+     "audio": "https://audio.qurancdn.com/wbw/001_007_004.mp3",
+     "root": null,
+     "rootMeaning": "Preposition ʿalā (on/upon) + pronoun -him (them)",
+     "morphology": "Preposition + pronoun suffix",
+     "segments": [
+      {
+       "text": "عَلَيْ",
+       "kind": "stem"
+      },
+      {
+       "text": "هِمْ",
+       "kind": "suffix"
+      }
+     ]
+    },
+    {
+     "id": "1:7:5",
+     "position": 5,
+     "arabic": "غَيْرِ",
+     "transliteration": "ghayri",
+     "glossEn": "not (of)",
+     "glossUr": "نہ ان (لوگوں) کا",
+     "audio": "https://audio.qurancdn.com/wbw/001_007_005.mp3",
+     "root": [
+      "غ",
+      "ي",
+      "ر"
+     ],
+     "rootMeaning": "other than, not",
+     "morphology": "Noun, accusative — exception/negation of likeness",
+     "segments": [
+      {
+       "text": "غَيْرِ",
+       "kind": "stem"
+      }
+     ]
+    },
+    {
+     "id": "1:7:6",
+     "position": 6,
+     "arabic": "ٱلْمَغْضُوبِ",
+     "transliteration": "l-maghḍūbi",
+     "glossEn": "those who earned (Your) wrath",
+     "glossUr": "غضب کیا گیا",
+     "audio": "https://audio.qurancdn.com/wbw/001_007_006.mp3",
+     "root": [
+      "غ",
+      "ض",
+      "ب"
+     ],
+     "rootMeaning": "wrath, anger",
+     "morphology": "Passive participle, form I — those who earned wrath",
+     "segments": [
+      {
+       "text": "ٱلْمَغْضُوبِ",
+       "kind": "stem"
+      }
+     ]
+    },
+    {
+     "id": "1:7:7",
+     "position": 7,
+     "arabic": "عَلَيْهِمْ",
+     "transliteration": "ʿalayhim",
+     "glossEn": "on themselves",
+     "glossUr": "اوپر ان کے",
+     "audio": "https://audio.qurancdn.com/wbw/001_007_007.mp3",
+     "root": null,
+     "rootMeaning": "Preposition ʿalā (on/upon) + pronoun -him (them)",
+     "morphology": "Preposition + pronoun suffix",
+     "segments": [
+      {
+       "text": "عَلَيْ",
+       "kind": "stem"
+      },
+      {
+       "text": "هِمْ",
+       "kind": "suffix"
+      }
+     ]
+    },
+    {
+     "id": "1:7:8",
+     "position": 8,
+     "arabic": "وَلَا",
+     "transliteration": "walā",
+     "glossEn": "and not",
+     "glossUr": "اور نہ",
+     "audio": "https://audio.qurancdn.com/wbw/001_007_008.mp3",
+     "root": null,
+     "rootMeaning": "Conjunction wa- (and) + negation lā (not)",
+     "morphology": "Conjunction + negative particle",
+     "segments": [
+      {
+       "text": "وَ",
+       "kind": "prefix"
+      },
+      {
+       "text": "لَا",
+       "kind": "particle"
+      }
+     ]
+    },
+    {
+     "id": "1:7:9",
+     "position": 9,
+     "arabic": "ٱلضَّآلِّينَ",
+     "transliteration": "l-ḍālīna",
+     "glossEn": "(of) those who go astray",
+     "glossUr": "ان (لوگوں) کا جو گمراہ ہیں / گم کردہ راہ ہیں",
+     "audio": "https://audio.qurancdn.com/wbw/001_007_009.mp3",
+     "root": [
+      "ض",
+      "ل",
+      "ل"
+     ],
+     "rootMeaning": "to go astray, lose the way",
+     "morphology": "Active participle, masculine plural — those who went astray",
+     "segments": [
+      {
+       "text": "ٱلضَّآلِّينَ",
+       "kind": "stem"
+      }
+     ]
+    }
+   ],
+   "translationEn": "The path of those upon whom You have bestowed favor, not of those who have earned [Your] anger or of those who are astray.",
+   "translationUr": "ان لوگوں کے رستے جن پر تو اپنا فضل وکرم کرتا رہا نہ ان کے جن پر غصے ہوتا رہا اور نہ گمراہوں کے"
+  }
+ ],
+ "sources": {
+  "arabicAndGlosses": "Arabic text (Uthmani), word-by-word English/Urdu glosses, transliteration and word audio: Quran.com API v4 (Quran Foundation), fetched 13 Dec 2026 for this preview.",
+  "verseTranslations": "English: Saheeh International (resource 20). Urdu: Fateh Muhammad Jalandhari (resource 234), via Quran.com API v4.",
+  "roots": "Root letters and morphology follow the Quranic Arabic Corpus (corpus.quran.com) analysis of Al-Fatihah; pronouns/particles shown without a root.",
+  "note": "Preview build for approval — production data pipeline will follow the licensing route in the research plan (Tanzil text + Quran Foundation API via backend with 7-day sync)."
+ }
+}
