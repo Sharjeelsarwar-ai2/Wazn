@@ -87,7 +87,7 @@ html.still .scene-layer { transform: none !important; }
 /* real space photography — cinematic backdrop, dark-green grade.
    Glow stays in the background; borders remain dark/subtle. */
 .space-photo {
-  filter: brightness(.94) saturate(.95) contrast(1.05);
+  
   will-change: transform, opacity;
 }
 .space-grade {
@@ -122,3 +122,6 @@ html.still .scene-layer { transform: none !important; }
 
 .aurora,.grain,.vignette,.gloss-sheen,.rim-glow{contain:strict;transform:translateZ(0)}
 .scene-layer{will-change:transform,opacity}
+
+html.perf-lite .aurora-drift{animation:none}
+html.perf-lite .grain{display:none}

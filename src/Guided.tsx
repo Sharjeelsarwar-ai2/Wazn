@@ -188,8 +188,8 @@ export default function Guided(props: GuidedProps) {
   /* pointer tilt — the whole stage leans toward the hand */
   const tiltX = useMotionValue(0);
   const tiltY = useMotionValue(0);
-  const rotateX = useSpring(useTransform(tiltY, [-0.5, 0.5], [3.2, -3.2]), { stiffness: 55, damping: 18 });
-  const rotateY = useSpring(useTransform(tiltX, [-0.5, 0.5], [-4.2, 4.2]), { stiffness: 55, damping: 18 });
+  const rotateX = useSpring(useTransform(tiltY, [-0.5, 0.5], [2.0, -2.0]), { stiffness: 55, damping: 18 });
+  const rotateY = useSpring(useTransform(tiltX, [-0.5, 0.5], [-2.6, 2.6]), { stiffness: 55, damping: 18 });
   const bgX = useSpring(useTransform(tiltX, [-0.5, 0.5], [22, -22]), { stiffness: 42, damping: 20 });
   const bgY = useSpring(useTransform(tiltY, [-0.5, 0.5], [16, -16]), { stiffness: 42, damping: 20 });
   const glowX = useSpring(useTransform(tiltX, [-0.5, 0.5], [-14, 14]), { stiffness: 48, damping: 20 });

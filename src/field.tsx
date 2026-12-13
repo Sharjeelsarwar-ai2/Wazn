@@ -282,7 +282,23 @@ export function GenerativeField({ kind, seedKey, still }: { kind: FieldKind; see
       return () => { cancelAnimationFrame(id); clearTimeout(t); ro.disconnect(); };
     }
     const start = performance.now();
-    const loop = (now: number) => { if (!document.hidden) draw(now - start); raf = requestAnimationFrame(loop); };
+    let frames = 0, slowSince = 0, degraded = false;
+    const loop = (now: number) => {
+      if (!document.hidden) draw(now - start);
+      frames++;
+      if (!degraded && now - start > 2500) {
+        const fps = frames / ((now - start) / 1000);
+        if (fps < 42) { if (!slowSince) slowSince = now; }
+        else slowSince = 0;
+        if (slowSince && now - slowSince > 1200) {
+          degraded = true;
+          dpr = Math.min(dpr, 1);
+          canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+          document.documentElement.classList.add("perf-lite");
+        }
+      }
+      raf = requestAnimationFrame(loop);
+    };
     raf = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(raf); ro.disconnect(); };
   }, [kind, seedKey, still]);
