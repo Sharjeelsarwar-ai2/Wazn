@@ -46,7 +46,8 @@ export type GuidedProps = {
 };
 
 export default function Guided(props: GuidedProps) {
-  const { meta, data, still, sound } = props;
+  const { meta, data, still: stillProp, sound } = props;
+  const still = stillProp;
   const verseByNum = useMemo(
     () => new Map(data.verses.map((v) => [v.n, v])), [data]);
 
@@ -122,7 +123,7 @@ export default function Guided(props: GuidedProps) {
     setExiting({ scene, dir });
     setScene(nextScene);
     if (exitTimer.current) clearTimeout(exitTimer.current);
-    exitTimer.current = setTimeout(() => setExiting(null), 800);
+    exitTimer.current = setTimeout(() => setExiting(null), 520);
   }, [scene, scenePos]);
 
   const next = useCallback(() => {
@@ -221,7 +222,8 @@ export default function Guided(props: GuidedProps) {
     scene.kind === "word" ? (scene.wi < verse.words.length - 1 ? "Next word" : "Put the verse together") :
     scene.kind === "assembly" ? (scene.vi < order.length - 1 ? `Next verse · ${meta.n}:${order[scene.vi + 1]}` : "Complete the surah") : "";
 
-  const sceneContent = (s: Scene) => {
+  const sceneContent = (s: Scene, frozen = false) => {
+    const still = stillProp || frozen;
     const v = s.kind === "verse" || s.kind === "word" || s.kind === "assembly"
       ? verseByNum.get(order[s.vi]) ?? verse : verse;
     const w = s.kind === "word" ? v.words[s.wi] : null;
@@ -277,10 +279,10 @@ export default function Guided(props: GuidedProps) {
             />
             <div className="absolute -bottom-32 left-1/2 h-80 w-[30rem] -translate-x-1/2 rounded-full" style={{background:"radial-gradient(circle, rgba(0,166,118,0.20), transparent 70%)"}} />
           </div>
-          <div className="gloss-sheen pointer-events-none absolute inset-0 z-[3]" style={{ transform: "translateZ(139px)" }} />
-          <div className="rim-glow pointer-events-none absolute inset-0 z-[4]" style={{ transform: "translateZ(142px)" }} />
-          <div className="grain pointer-events-none absolute inset-0 z-[3]" style={{ transform: "translateZ(140px)" }} />
-          <div className="vignette pointer-events-none absolute inset-0 z-[3]" style={{ transform: "translateZ(141px)" }} />
+          
+          
+          
+          
 
           <header className="z-front absolute inset-x-0 top-0 z-20 mx-auto w-full max-w-[1180px] px-6 pt-5 sm:px-10">
             <div className="flex items-center justify-between">
@@ -349,7 +351,7 @@ export default function Guided(props: GuidedProps) {
                 className="scene-layer pointer-events-none absolute inset-0 flex flex-col"
                 aria-hidden="true"
               >
-                {sceneContent(exiting.scene)}
+                {sceneContent(exiting.scene, true)}
               </motion.div>
             )}
             <motion.div
