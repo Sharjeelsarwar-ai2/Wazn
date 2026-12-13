@@ -268,8 +268,7 @@ export default function Guided(props: GuidedProps) {
         onPointerMove={onPointerMove}
         onPointerLeave={() => { tiltX.set(0); tiltY.set(0); }}
       >
-        <motion.div className="relative flex flex-1 flex-col"
-          style={still ? undefined : { rotateX, rotateY }}>
+        <motion.div className="relative flex flex-1 flex-col">
           <motion.div className="z-back pointer-events-none absolute inset-[-4%]" style={still ? undefined : { x: bgX, y: bgY }}>
             <div className="aurora aurora-drift absolute inset-0" />
             <motion.div
