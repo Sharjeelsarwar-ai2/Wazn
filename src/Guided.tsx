@@ -372,11 +372,11 @@ export default function Guided(props: GuidedProps) {
           <footer className="z-front absolute inset-x-0 bottom-0 z-20 mx-auto w-full max-w-[1180px] px-6 pb-4 sm:px-10">
             {scene.kind !== "hook" && scene.kind !== "complete" ? (
               <div className="flex items-end justify-between gap-4">
-                <button onClick={prev} className="micro-label pb-1 text-sage transition hover:text-ivory">
+                <button onClick={prev} className="micro-label rounded-full bg-black/45 px-5 py-3 text-[13px] text-ivory ring-1 ring-ivory/25 transition hover:text-gold">
                   ← Back
                 </button>
                 <motion.button onClick={next} whileTap={{ scale: 0.97 }}
-                  transition={springSnap} className="group text-right">
+                  transition={springSnap} className="group rounded-full bg-black/45 px-5 py-3 ring-1 ring-gold/30">
                   <span className="font-display block text-[17px] text-gold italic transition group-hover:text-ivory">
                     {nextLabel} →
                   </span>
@@ -516,9 +516,9 @@ function WordScene({ meta, verse, word, wi, still, roots, onAdvance, onJump, onR
       ? `From the root ${root.join(" · ")}.`
       : null;
   const field = fieldForWord(id, root);
-  const heroSize = word.arabic.length > 14 ? "text-[clamp(2.6rem,13vw,4rem)]"
-    : word.arabic.length > 10 ? "text-[clamp(3.4rem,17vw,5.2rem)]"
-    : "text-[clamp(4.2rem,21vw,6.4rem)]";
+  const heroSize = word.arabic.length > 14 ? "text-[clamp(2.6rem,min(13vw,10vh),4rem)]"
+    : word.arabic.length > 10 ? "text-[clamp(3.4rem,min(17vw,12vh),5.2rem)]"
+    : "text-[clamp(4.2rem,min(21vw,14vh),6.4rem)]";
   return (
     <div className="relative flex flex-1 flex-col overflow-hidden">
       <SpaceBackdrop
@@ -533,7 +533,7 @@ function WordScene({ meta, verse, word, wi, still, roots, onAdvance, onJump, onR
         <GenerativeField kind={field} seedKey={id} still={still} />
       </motion.div>
 
-      <div className="relative mx-auto flex w-full max-w-[1180px] flex-1 flex-col px-6 pt-28 pb-28 sm:px-10">
+      <div className="relative mx-auto flex w-full max-w-[1180px] flex-1 flex-col px-6 pt-24 pb-24 sm:px-10">
         <motion.div variants={makeRise(0, 26)} className="flex items-baseline justify-between">
           <span className="micro-label text-sage">
             — Word {wi + 1} of {verse.words.length}
@@ -650,7 +650,7 @@ function AssemblyScene({ meta, verse, still, roots, onListen }: {
   const size = count > 60 ? "text-[1.5rem]" : count > 30 ? "text-[1.9rem]"
     : count > 16 ? "text-[2.3rem]" : "text-[clamp(2.4rem,12.5vw,3.6rem)]";
   return (
-    <div className="relative mx-auto flex w-full max-w-[1180px] flex-1 flex-col overflow-hidden px-6 pt-28 pb-28 sm:px-10">
+    <div className="relative mx-auto flex w-full max-w-[1180px] flex-1 flex-col overflow-hidden px-6 pt-24 pb-24 sm:px-10">
       <SpaceBackdrop image={spaceForVerse(meta.n, verse.n)} still={still} opacity={0.68} />
       <motion.div variants={makeRise(0, 26)} className="relative flex items-baseline justify-between">
         <span className="micro-label text-neon">— Now together</span>
