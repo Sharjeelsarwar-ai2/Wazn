@@ -33,7 +33,7 @@ export const makeRise = (delay = 0, depth = 0): Variants => ({
 export const sceneVariants: Variants = {
   enter: (dir: number) => ({
     opacity: 0, x: dir * -72, scale: 0.965, rotateY: dir * 7, filter: "blur(5px)",
-    filter: "blur(7px)", pointerEvents: "none" as const,
+    pointerEvents: "none" as const,
   }),
   center: {
     opacity: 1, x: 0, scale: 1, rotateY: 0, filter: "blur(0px)",
@@ -41,7 +41,7 @@ export const sceneVariants: Variants = {
   },
   exit: (dir: number) => ({
     opacity: 0, x: dir * 84, scale: 1.035, rotateY: dir * -8, filter: "blur(6px)",
-    filter: "blur(9px)", pointerEvents: "none" as const, transition: springExit,
+    pointerEvents: "none" as const, transition: springExit,
   }),
 };
 
