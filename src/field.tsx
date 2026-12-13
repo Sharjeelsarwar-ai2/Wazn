@@ -18,15 +18,15 @@ export const IVORY = "#f5efe0";
 export const makeRise = (delay = 0, depth = 0): Variants => ({
   enter: (dir: number) => ({
     opacity: 0, x: dir * -54, y: 22, z: depth - 130,
-    rotateX: 9, filter: "blur(10px)",
+    rotateX: 9,
   }),
   center: {
-    opacity: 1, x: 0, y: 0, z: depth, rotateX: 0, filter: "blur(0px)",
+    opacity: 1, x: 0, y: 0, z: depth, rotateX: 0,
     transition: { ...spring, delay },
   },
   exit: (dir: number) => ({
     opacity: 0, x: dir * 54, y: -16, z: depth - 160,
-    rotateX: -7, filter: "blur(10px)", transition: springExit,
+    rotateX: -7, transition: springExit,
   }),
 });
 
@@ -36,7 +36,7 @@ export const sceneVariants: Variants = {
     filter: "blur(7px)", pointerEvents: "none" as const,
   }),
   center: {
-    opacity: 1, x: 0, scale: 1, rotateY: 0, filter: "blur(0px)",
+    opacity: 1, x: 0, scale: 1, rotateY: 0,
     pointerEvents: "auto" as const, transition: springSoft,
   },
   exit: (dir: number) => ({
@@ -103,7 +103,7 @@ export function GenerativeField({ kind, seedKey, still }: { kind: FieldKind; see
 
     const resize = () => {
       const r = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       w = r.width; h = r.height;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
@@ -282,7 +282,7 @@ export function GenerativeField({ kind, seedKey, still }: { kind: FieldKind; see
       return () => { cancelAnimationFrame(id); clearTimeout(t); ro.disconnect(); };
     }
     const start = performance.now();
-    const loop = (now: number) => { draw(now - start); raf = requestAnimationFrame(loop); };
+    let last = 0; const loop = (now: number) => { if (now - last >= 33) { last = now; draw(now - start); } raf = requestAnimationFrame(loop); };
     raf = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(raf); ro.disconnect(); };
   }, [kind, seedKey, still]);

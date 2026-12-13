@@ -248,7 +248,7 @@ export default function Guided(props: GuidedProps) {
       <div className="vignette pointer-events-none absolute inset-0" />
 
       <div
-        className="stage-3d relative flex h-dvh w-full max-w-[430px] flex-col overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.9)] sm:h-[calc(100dvh-2.5rem)] sm:rounded-[2.6rem]"
+        className="stage-3d relative flex h-dvh w-full flex-col overflow-hidden"
         onPointerDownCapture={() => { interactedRef.current = true; }}
         onPointerMove={onPointerMove}
         onPointerLeave={() => { tiltX.set(0); tiltY.set(0); }}
@@ -258,21 +258,21 @@ export default function Guided(props: GuidedProps) {
           <div className="z-back pointer-events-none absolute inset-[-4%]">
             <div className="aurora aurora-drift absolute inset-0" />
             <motion.div
-              className="absolute top-[10%] left-1/2 h-96 w-96 -translate-x-1/2 rounded-full blur-3xl"
+              className="absolute top-[10%] left-1/2 h-96 w-96 -translate-x-1/2 rounded-full" style={{background:"radial-gradient(circle, rgba(31,242,166,0.16), transparent 70%)"}}
               animate={{
                 backgroundColor: word ? "rgba(31,242,166,0.17)" : "rgba(227,167,47,0.12)",
                 scale: scene.kind === "word" ? 1.12 : 1,
               }}
               transition={springSoft}
             />
-            <div className="absolute -bottom-32 left-1/2 h-80 w-[30rem] -translate-x-1/2 rounded-full bg-emerald/20 blur-3xl" />
+            <div className="absolute -bottom-32 left-1/2 h-80 w-[30rem] -translate-x-1/2 rounded-full" style={{background:"radial-gradient(circle, rgba(0,166,118,0.20), transparent 70%)"}} />
           </div>
-          <div className="gloss-sheen pointer-events-none absolute inset-0 z-[3] sm:rounded-[2.6rem]" style={{ transform: "translateZ(139px)" }} />
-          <div className="rim-glow pointer-events-none absolute inset-0 z-[4] sm:rounded-[2.6rem]" style={{ transform: "translateZ(142px)" }} />
+          <div className="gloss-sheen pointer-events-none absolute inset-0 z-[3]" style={{ transform: "translateZ(139px)" }} />
+          <div className="rim-glow pointer-events-none absolute inset-0 z-[4]" style={{ transform: "translateZ(142px)" }} />
           <div className="grain pointer-events-none absolute inset-0 z-[3]" style={{ transform: "translateZ(140px)" }} />
           <div className="vignette pointer-events-none absolute inset-0 z-[3]" style={{ transform: "translateZ(141px)" }} />
 
-          <header className="z-front relative z-20 px-6 pt-5">
+          <header className="z-front relative z-20 mx-auto w-full max-w-[1180px] px-6 pt-5 sm:px-10">
             <div className="flex items-center justify-between">
               <button onClick={props.onExitHome}
                 className="font-display text-[17px] font-semibold tracking-[0.14em] text-ivory/95 transition hover:text-gold"
@@ -354,7 +354,7 @@ export default function Guided(props: GuidedProps) {
             </motion.div>
           </main>
 
-          <footer className="z-front relative z-20 px-6 pb-4">
+          <footer className="z-front relative z-20 mx-auto w-full max-w-[1180px] px-6 pb-4 sm:px-10">
             {scene.kind !== "hook" && scene.kind !== "complete" ? (
               <div className="flex items-end justify-between gap-4">
                 <button onClick={prev} className="micro-label pb-1 text-sage transition hover:text-ivory">
@@ -586,10 +586,10 @@ function WordScene({ meta, verse, word, wi, still, roots, onAdvance, onJump, onR
                 {root.map((letter, i) => (
                   <motion.span
                     key={`${id}-${i}`}
-                    initial={{ opacity: 0, y: 26, rotateX: 84, scale: 0.75, filter: "blur(4px)" }}
-                    animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1, filter: "blur(0px)" }}
+                    initial={{ opacity: 0, y: 26, rotateX: 84, scale: 0.75 }}
+                    animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
                     transition={{ ...springSnap, delay: 0.62 + i * 0.11 }}
-                    className="arabic grid h-10 w-10 place-items-center rounded-lg text-[1.35rem] leading-none text-gold ring-1 ring-gold/45 backdrop-blur-sm"
+                    className="arabic grid h-10 w-10 place-items-center rounded-lg text-[1.35rem] leading-none text-gold ring-1 ring-gold/45"
                     style={{
                       background: "linear-gradient(160deg, rgba(227,167,47,0.22), rgba(227,167,47,0.04) 60%)",
                       boxShadow: "0 10px 26px rgba(0,0,0,0.45), 0 0 18px rgba(227,167,47,0.28), inset 0 1px 0 rgba(255,243,214,0.35)",
@@ -647,8 +647,8 @@ function AssemblyScene({ meta, verse, still, roots, onListen }: {
           {verse.words.map((w, i) => (
             <motion.span
               key={w.pos}
-              initial={{ opacity: 0.18, y: 14, filter: "blur(5px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={{ opacity: 0.18, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ ...springSoft, delay: 0.18 + Math.min(i, 16) * 0.09 }}
               className={`arabic ivory-glow ${size} leading-[1.5] text-ivory`}
             >
@@ -700,8 +700,8 @@ function AssemblyScene({ meta, verse, still, roots, onListen }: {
         <p dir="rtl" lang="ur" className="urdu text-right text-[1.6rem] font-semibold text-ivory [text-shadow:0_0_26px_rgba(31,242,166,0.35)]">
           {urWords.map((w, i) => (
             <motion.span key={i} className="inline-block"
-              initial={{ opacity: 0, y: 18, filter: "blur(5px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: urStart + Math.min(i, 24) * 0.04, ease: EASE_OUT }}>
               {w}&nbsp;
             </motion.span>
@@ -710,8 +710,8 @@ function AssemblyScene({ meta, verse, still, roots, onListen }: {
         <p className="font-display mt-2 max-w-[21rem] text-[1.3rem] leading-snug text-gold italic">
           {enWords.map((w, i) => (
             <motion.span key={i} className="inline-block"
-              initial={{ opacity: 0, y: 16, filter: "blur(5px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: enStart + Math.min(i, 24) * 0.04, ease: EASE_OUT }}>
               {w}&nbsp;
             </motion.span>

@@ -141,7 +141,7 @@ export default function App() {
     body = (
       <Home
         index={index} opened={opened} bookmarks={bookmarks} last={last} still={still}
-        onOpenSurah={(n) => navigate(`#/surah/${n}`)}
+        onOpenSurah={(n) => navigate(`#/surah/${n}/verse/1/guided`)}
         onContinue={() => {
           if (!last) return;
           navigate(last.mode === "guided"
