@@ -255,7 +255,7 @@ export default function Guided(props: GuidedProps) {
   };
 
   return (
-    <div className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-page text-ivory">
+    <div className="relative flex h-dvh overflow-hidden bg-page text-ivory">
       <div className="aurora aurora-drift pointer-events-none absolute inset-[-6%]" />
       <div className="grain pointer-events-none absolute inset-0" />
       <div className="vignette pointer-events-none absolute inset-0" />
@@ -284,7 +284,7 @@ export default function Guided(props: GuidedProps) {
           
           
 
-          <header className="z-front absolute inset-x-0 top-0 z-20 mx-auto w-full max-w-[1180px] px-6 pt-5 sm:px-10">
+          <header className="absolute inset-x-0 top-0 z-20 mx-auto w-full max-w-[1180px] px-6 pt-5 sm:px-10">
             <div className="flex items-center justify-between">
               <button onClick={props.onExitHome}
                 className="font-display text-[17px] font-semibold tracking-[0.14em] text-ivory/95 transition hover:text-gold"
@@ -366,7 +366,7 @@ export default function Guided(props: GuidedProps) {
             </motion.div>
           </main>
 
-          <footer className="z-front absolute inset-x-0 bottom-0 z-20 mx-auto w-full max-w-[1180px] px-6 pb-4 sm:px-10">
+          <footer className="absolute inset-x-0 bottom-0 z-20 mx-auto w-full max-w-[1180px] px-6 pb-4 sm:px-10">
             {scene.kind !== "hook" && scene.kind !== "complete" ? (
               <div className="flex items-end justify-between gap-4">
                 <button onClick={prev} className="micro-label rounded-full bg-black/45 px-5 py-3 text-[13px] text-ivory ring-1 ring-ivory/25 transition hover:text-gold">
