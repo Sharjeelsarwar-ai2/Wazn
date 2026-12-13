@@ -18,29 +18,29 @@ export const IVORY = "#f5efe0";
 export const makeRise = (delay = 0, depth = 0): Variants => ({
   enter: (dir: number) => ({
     opacity: 0, x: dir * -54, y: 22, z: depth - 130,
-    rotateX: 9,
+    rotateX: 9, filter: "blur(6px)",
   }),
   center: {
-    opacity: 1, x: 0, y: 0, z: depth, rotateX: 0,
+    opacity: 1, x: 0, y: 0, z: depth, rotateX: 0, filter: "blur(0px)",
     transition: { ...spring, delay },
   },
   exit: (dir: number) => ({
     opacity: 0, x: dir * 54, y: -16, z: depth - 160,
-    rotateX: -7, transition: springExit,
+    rotateX: -7, filter: "blur(6px)", transition: springExit,
   }),
 });
 
 export const sceneVariants: Variants = {
   enter: (dir: number) => ({
-    opacity: 0, x: dir * -72, scale: 0.965, rotateY: dir * 7,
+    opacity: 0, x: dir * -72, scale: 0.965, rotateY: dir * 7, filter: "blur(5px)",
     filter: "blur(7px)", pointerEvents: "none" as const,
   }),
   center: {
-    opacity: 1, x: 0, scale: 1, rotateY: 0,
+    opacity: 1, x: 0, scale: 1, rotateY: 0, filter: "blur(0px)",
     pointerEvents: "auto" as const, transition: springSoft,
   },
   exit: (dir: number) => ({
-    opacity: 0, x: dir * 84, scale: 1.035, rotateY: dir * -8,
+    opacity: 0, x: dir * 84, scale: 1.035, rotateY: dir * -8, filter: "blur(6px)",
     filter: "blur(9px)", pointerEvents: "none" as const, transition: springExit,
   }),
 };
@@ -103,7 +103,7 @@ export function GenerativeField({ kind, seedKey, still }: { kind: FieldKind; see
 
     const resize = () => {
       const r = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = r.width; h = r.height;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
@@ -282,7 +282,7 @@ export function GenerativeField({ kind, seedKey, still }: { kind: FieldKind; see
       return () => { cancelAnimationFrame(id); clearTimeout(t); ro.disconnect(); };
     }
     const start = performance.now();
-    let last = 0; const loop = (now: number) => { if (now - last >= 22) { last = now; draw(now - start); } raf = requestAnimationFrame(loop); };
+    const loop = (now: number) => { if (!document.hidden) draw(now - start); raf = requestAnimationFrame(loop); };
     raf = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(raf); ro.disconnect(); };
   }, [kind, seedKey, still]);

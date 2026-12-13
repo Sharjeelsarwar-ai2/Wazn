@@ -189,7 +189,17 @@ export default function Guided(props: GuidedProps) {
   const tiltY = useMotionValue(0);
   const rotateX = useSpring(useTransform(tiltY, [-0.5, 0.5], [3.2, -3.2]), { stiffness: 55, damping: 18 });
   const rotateY = useSpring(useTransform(tiltX, [-0.5, 0.5], [-4.2, 4.2]), { stiffness: 55, damping: 18 });
+  const tiltRaf = useRef(0);
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (still || e.pointerType !== "mouse" || tiltRaf.current) return;
+    const { clientX, clientY, currentTarget } = e;
+    tiltRaf.current = requestAnimationFrame(() => {
+      tiltRaf.current = 0;
+      const r = currentTarget.getBoundingClientRect();
+      tiltX.set((clientX - r.left) / r.width - 0.5);
+      tiltY.set((clientY - r.top) / r.height - 0.5);
+    });
+    return;
     if (still) return;
     const r = e.currentTarget.getBoundingClientRect();
     tiltX.set((e.clientX - r.left) / r.width - 0.5);

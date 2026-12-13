@@ -119,3 +119,6 @@ html.still .scene-layer { transform: none !important; }
 
 /* guided scene content: centred column on wide screens, full-bleed backdrop */
 .scene-layer > * { width: min(1180px, 100%); margin-inline: auto; }
+
+.aurora,.grain,.vignette,.gloss-sheen,.rim-glow{contain:strict;transform:translateZ(0)}
+.scene-layer{will-change:transform,opacity}
