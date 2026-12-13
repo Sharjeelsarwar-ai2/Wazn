@@ -51,7 +51,29 @@ async function getToken() {
     },
     body: new URLSearchParams({ grant_type: "client_credentials", scope }),
   });
-  if (!res.ok) throw new Error(`token ${res.status}`);
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    // Retry once with legacy scope if granular scopes were rejected.
+    if (!process.env.QF_SCOPE && scope !== "content") {
+      const retry = await fetch(`${authBase()}/oauth2/token`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/x-www-form-urlencoded",
+          authorization: "Basic " + Buffer.from(`${id}:${secret}`).toString("base64"),
+          "user-agent": "Wazn/1.0 (Quran Foundation Content API client)",
+        },
+        body: new URLSearchParams({ grant_type: "client_credentials", scope: "content" }),
+      });
+      if (retry.ok) {
+        const data = await retry.json();
+        tokenCache = { value: data.access_token, expiresAt: Date.now() + (data.expires_in ?? 3600) * 1000 };
+        return tokenCache.value;
+      }
+      const rbody = await retry.text().catch(() => "");
+      throw new Error(`token ${res.status} ${body.slice(0, 160)} | retry ${retry.status} ${rbody.slice(0, 160)}`);
+    }
+    throw new Error(`token ${res.status} ${body.slice(0, 200)}`);
+  }
   const data = await res.json();
   tokenCache = {
     value: data.access_token,
