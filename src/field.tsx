@@ -4,10 +4,10 @@ import { SPACE_IMAGES, type SpaceImageKey } from "./data/space-images";
 import { hashStr, type VerseT } from "./lib";
 
 /* Expo-out style springs — long settle, no bounce, filmic. */
-export const spring = { type: "spring", stiffness: 120, damping: 24, mass: 1.05 } as const;
-export const springSoft = { type: "spring", stiffness: 72, damping: 22, mass: 1.15 } as const;
+export const spring = { type: "spring", stiffness: 95, damping: 26, mass: 1.1 } as const;
+export const springSoft = { type: "spring", stiffness: 64, damping: 24, mass: 1.15 } as const;
 export const springSnap = { type: "spring", stiffness: 260, damping: 30, mass: 0.8 } as const;
-export const springExit = { type: "spring", stiffness: 170, damping: 30, mass: 1 } as const;
+export const springExit = { type: "spring", stiffness: 150, damping: 32, mass: 1 } as const;
 export const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 export const GOLD = "#e3a72f";

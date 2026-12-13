@@ -190,6 +190,9 @@ export default function Guided(props: GuidedProps) {
   const tiltY = useMotionValue(0);
   const rotateX = useSpring(useTransform(tiltY, [-0.5, 0.5], [3.2, -3.2]), { stiffness: 55, damping: 18 });
   const rotateY = useSpring(useTransform(tiltX, [-0.5, 0.5], [-4.2, 4.2]), { stiffness: 55, damping: 18 });
+  const bgX = useSpring(useTransform(tiltX, [-0.5, 0.5], [22, -22]), { stiffness: 42, damping: 20 });
+  const bgY = useSpring(useTransform(tiltY, [-0.5, 0.5], [16, -16]), { stiffness: 42, damping: 20 });
+  const glowX = useSpring(useTransform(tiltX, [-0.5, 0.5], [-14, 14]), { stiffness: 48, damping: 20 });
   const tiltRaf = useRef(0);
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (still || e.pointerType !== "mouse" || tiltRaf.current) return;
@@ -267,7 +270,7 @@ export default function Guided(props: GuidedProps) {
       >
         <motion.div className="relative flex flex-1 flex-col"
           style={still ? undefined : { rotateX, rotateY }}>
-          <div className="z-back pointer-events-none absolute inset-[-4%]">
+          <motion.div className="z-back pointer-events-none absolute inset-[-4%]" style={still ? undefined : { x: bgX, y: bgY }}>
             <div className="aurora aurora-drift absolute inset-0" />
             <motion.div
               className="absolute top-[10%] left-1/2 h-96 w-96 -translate-x-1/2 rounded-full" style={{background:"radial-gradient(circle, rgba(31,242,166,0.16), transparent 70%)"}}
@@ -277,8 +280,8 @@ export default function Guided(props: GuidedProps) {
               }}
               transition={springSoft}
             />
-            <div className="absolute -bottom-32 left-1/2 h-80 w-[30rem] -translate-x-1/2 rounded-full" style={{background:"radial-gradient(circle, rgba(0,166,118,0.20), transparent 70%)"}} />
-          </div>
+            <motion.div className="absolute -bottom-32 left-1/2 h-80 w-[30rem] -translate-x-1/2 rounded-full" style={{background:"radial-gradient(circle, rgba(0,166,118,0.20), transparent 70%)", x: still ? undefined : glowX}} />
+          </motion.div>
           
           
           
