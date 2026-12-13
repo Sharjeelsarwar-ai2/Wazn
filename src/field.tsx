@@ -103,7 +103,7 @@ export function GenerativeField({ kind, seedKey, still }: { kind: FieldKind; see
 
     const resize = () => {
       const r = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = r.width; h = r.height;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
@@ -282,7 +282,7 @@ export function GenerativeField({ kind, seedKey, still }: { kind: FieldKind; see
       return () => { cancelAnimationFrame(id); clearTimeout(t); ro.disconnect(); };
     }
     const start = performance.now();
-    let last = 0; const loop = (now: number) => { if (now - last >= 33) { last = now; draw(now - start); } raf = requestAnimationFrame(loop); };
+    let last = 0; const loop = (now: number) => { if (now - last >= 22) { last = now; draw(now - start); } raf = requestAnimationFrame(loop); };
     raf = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(raf); ro.disconnect(); };
   }, [kind, seedKey, still]);
