@@ -282,7 +282,7 @@ export default function Guided(props: GuidedProps) {
           <div className="grain pointer-events-none absolute inset-0 z-[3]" style={{ transform: "translateZ(140px)" }} />
           <div className="vignette pointer-events-none absolute inset-0 z-[3]" style={{ transform: "translateZ(141px)" }} />
 
-          <header className="z-front relative z-20 mx-auto w-full max-w-[1180px] px-6 pt-5 sm:px-10">
+          <header className="z-front absolute inset-x-0 top-0 z-20 mx-auto w-full max-w-[1180px] px-6 pt-5 sm:px-10">
             <div className="flex items-center justify-between">
               <button onClick={props.onExitHome}
                 className="font-display text-[17px] font-semibold tracking-[0.14em] text-ivory/95 transition hover:text-gold"
@@ -335,7 +335,7 @@ export default function Guided(props: GuidedProps) {
           </header>
 
           <main
-            className="relative z-10 flex-1 cursor-pointer select-none"
+            className="absolute inset-0 z-10 cursor-pointer select-none"
             style={{ transform: "translateZ(40px)" }}
             onClick={next} role="button" aria-label="Tap to continue"
           >
@@ -364,7 +364,7 @@ export default function Guided(props: GuidedProps) {
             </motion.div>
           </main>
 
-          <footer className="z-front relative z-20 mx-auto w-full max-w-[1180px] px-6 pb-4 sm:px-10">
+          <footer className="z-front absolute inset-x-0 bottom-0 z-20 mx-auto w-full max-w-[1180px] px-6 pb-4 sm:px-10">
             {scene.kind !== "hook" && scene.kind !== "complete" ? (
               <div className="flex items-end justify-between gap-4">
                 <button onClick={prev} className="micro-label pb-1 text-sage transition hover:text-ivory">
@@ -528,7 +528,7 @@ function WordScene({ meta, verse, word, wi, still, roots, onAdvance, onJump, onR
         <GenerativeField kind={field} seedKey={id} still={still} />
       </motion.div>
 
-      <div className="relative flex flex-1 flex-col px-6 pt-4">
+      <div className="relative mx-auto flex w-full max-w-[1180px] flex-1 flex-col px-6 pt-28 pb-28 sm:px-10">
         <motion.div variants={makeRise(0, 26)} className="flex items-baseline justify-between">
           <span className="micro-label text-sage">
             — Word {wi + 1} of {verse.words.length}
@@ -645,7 +645,7 @@ function AssemblyScene({ meta, verse, still, roots, onListen }: {
   const size = count > 60 ? "text-[1.5rem]" : count > 30 ? "text-[1.9rem]"
     : count > 16 ? "text-[2.3rem]" : "text-[clamp(2.4rem,12.5vw,3.6rem)]";
   return (
-    <div className="relative flex flex-1 flex-col overflow-hidden px-6 pt-5">
+    <div className="relative mx-auto flex w-full max-w-[1180px] flex-1 flex-col overflow-hidden px-6 pt-28 pb-28 sm:px-10">
       <SpaceBackdrop image={spaceForVerse(meta.n, verse.n)} still={still} opacity={0.68} />
       <motion.div variants={makeRise(0, 26)} className="relative flex items-baseline justify-between">
         <span className="micro-label text-neon">— Now together</span>
