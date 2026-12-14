@@ -218,7 +218,7 @@ export default function Home(props: HomeProps) {
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ ...springSoft, delay: Math.min(i % 9, 6) * 0.04 }}
                 onClick={() => props.onOpenSurah(s.n)}
-                className="gloss-sheen rim-glow group relative overflow-hidden rounded-2xl bg-surface/85 px-5 py-4 text-left transition hover:bg-panel/65"
+                className="surah-card gloss-sheen rim-glow group relative overflow-hidden rounded-2xl bg-surface/85 px-5 py-4 text-left transition hover:bg-panel/65"
                 aria-label={`Open surah ${s.n}, ${s.nameEn}, ${s.meaning}`}
               >
                 <img src={`/assets/space/${spaceForSurah(s.n)}.jpg`} alt="" draggable={false}

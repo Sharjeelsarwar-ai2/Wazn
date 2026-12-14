@@ -48,7 +48,7 @@ body {
   0%,100% { transform: translate3d(-2%,0,0) scale(1.05); opacity:.9; }
   50% { transform: translate3d(2%,-1.5%,0) scale(1.12); opacity:1; }
 }
-.aurora-drift { animation: aurora-drift 16s ease-in-out infinite; }
+.aurora-drift { animation: aurora-drift 16s ease-in-out infinite; will-change: transform; }
 .grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
   opacity: .04;
@@ -86,9 +86,16 @@ html.still .scene-layer { transform: none !important; }
 
 /* real space photography — cinematic backdrop, dark-green grade.
    Glow stays in the background; borders remain dark/subtle. */
-.space-photo {
-  
-  will-change: transform, opacity;
+/* No will-change here: this class is also on all 114 surah-card images,
+   and promoting every one to its own compositor layer is what made
+   home scroll crawl. Only the animated backdrop gets promoted. */
+.space-photo { }
+
+/* Off-screen surah cards skip layout/paint until scrolled near.
+   Same pixels, a fraction of the scroll cost. */
+.surah-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 132px;
 }
 .space-grade {
   background:
@@ -96,11 +103,14 @@ html.still .scene-layer { transform: none !important; }
     linear-gradient(180deg, rgba(1,9,5,.82) 0%, rgba(2,18,11,.24) 34%,
       rgba(2,18,11,.22) 58%, rgba(1,8,5,.88) 100%);
 }
-@keyframes ken-burns {
-  0% { transform: scale(1.09) translate3d(1.6%, -1.2%, 0); }
-  100% { transform: scale(1.2) translate3d(-1.8%, 1.6%, 0); }
-}
-.ken-burns { animation: ken-burns 24s ease-in-out infinite alternate; }
+/* Backdrop photograph: fixed cinematic crop, NO continuous drift.
+   Measured 14 Dec: animating this full-screen layer (scale or
+   translate) forced the whole stack above it — aurora, grain,
+   vignette, grade, canvas — to recomposite every frame and was the
+   single biggest lag source (guided idle 21fps -> 53fps headless
+   with it still). The scene still moves: parallax, canvas field,
+   aurora drift and transitions are untouched. */
+.ken-burns { transform: scale(1.12); }
 
 /* glossy dark centre sheen; glow lives in the background, borders stay dark/subtle */
 .gloss-sheen {
@@ -120,7 +130,11 @@ html.still .scene-layer { transform: none !important; }
 /* guided scene content: centred column on wide screens, full-bleed backdrop */
 
 
-.aurora,.grain,.vignette,.gloss-sheen,.rim-glow{contain:strict;transform:translateZ(0)}
+/* contain:strict ONLY on inset-sized backdrop layers. It was also on
+   .gloss-sheen/.rim-glow, whose size containment collapsed every
+   content-sized card (coverage, continue, all 114 surah cards) to a
+   thin strip — verified in screenshots 14 Dec. */
+.aurora,.grain,.vignette{contain:strict;transform:translateZ(0)}
 .scene-layer{will-change:transform,opacity}
 
 html.perf-lite .aurora-drift{animation:none}

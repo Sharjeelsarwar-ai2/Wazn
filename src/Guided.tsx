@@ -208,12 +208,14 @@ export default function Guided(props: GuidedProps) {
     tiltY.set((e.clientY - r.top) / r.height - 0.5);
   };
 
+  /* scaleX fraction, not width — animating width on up to 30 flex
+     segments forces layout every frame; transform does not. Same look. */
   const segmentFill = (i: number) => {
-    if (scene.kind === "complete" || i < vi) return "100%";
-    if (i > vi || scene.kind === "hook") return "0%";
-    if (scene.kind === "verse") return "8%";
-    if (scene.kind === "assembly") return "100%";
-    return `${(((scene as { wi: number }).wi + 1) / (verse.words.length + 1)) * 100}%`;
+    if (scene.kind === "complete" || i < vi) return 1;
+    if (i > vi || scene.kind === "hook") return 0;
+    if (scene.kind === "verse") return 0.08;
+    if (scene.kind === "assembly") return 1;
+    return ((scene as { wi: number }).wi + 1) / (verse.words.length + 1);
   };
   const overallPct = scene.kind === "complete" ? 100
     : Math.round(((vi + (scene.kind === "word" ? (scene.wi + 1) / (verse.words.length + 1) : scene.kind === "assembly" ? 1 : 0.05)) / order.length) * 100);
@@ -316,9 +318,9 @@ export default function Guided(props: GuidedProps) {
                 {order.map((vn, i) => (
                   <div key={vn} className="h-px flex-1 overflow-hidden bg-ivory/12">
                     <motion.div
-                      className="h-full bg-gradient-to-r from-neon to-gold shadow-[0_0_8px_rgba(31,242,166,0.9)]"
+                      className="h-full w-full origin-left bg-gradient-to-r from-neon to-gold shadow-[0_0_8px_rgba(31,242,166,0.9)]"
                       initial={false}
-                      animate={{ width: segmentFill(i) }}
+                      animate={{ scaleX: segmentFill(i) }}
                       transition={springSoft}
                     />
                   </div>
@@ -327,9 +329,9 @@ export default function Guided(props: GuidedProps) {
             ) : (
               <div className="mt-4 h-px overflow-hidden bg-ivory/12" aria-label="Surah progress">
                 <motion.div
-                  className="h-full bg-gradient-to-r from-neon to-gold shadow-[0_0_8px_rgba(31,242,166,0.9)]"
+                  className="h-full w-full origin-left bg-gradient-to-r from-neon to-gold shadow-[0_0_8px_rgba(31,242,166,0.9)]"
                   initial={false}
-                  animate={{ width: `${overallPct}%` }}
+                  animate={{ scaleX: overallPct / 100 }}
                   transition={springSoft}
                 />
               </div>

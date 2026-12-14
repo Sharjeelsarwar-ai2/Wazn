@@ -60,6 +60,7 @@ export function SpaceBackdrop({ image, still, opacity = 0.62 }: {
         src={meta.src}
         alt=""
         draggable={false}
+        decoding="async"
         initial={{ opacity: 0 }}
         animate={{ opacity }}
         transition={{ duration: still ? 0 : 1.4, ease: EASE_OUT }}
@@ -121,16 +122,28 @@ export function GenerativeField({ kind, seedKey, still }: { kind: FieldKind; see
       vx: (rnd() - 0.5) * 0.008, vy: -0.004 - rnd() * 0.01, ph: rnd() * Math.PI * 2,
     }));
 
+    /* Glow orbs: pre-render each colour's radial gradient once to an
+       offscreen sprite and blit it scaled. Identical falloff, but no
+       gradient creation + full-circle fill on every frame. */
+    const glowSprites = new Map<string, HTMLCanvasElement>();
     const glowOrb = (x: number, y: number, r: number, color: string, a: number) => {
-      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, color);
-      g.addColorStop(0.25, color.replace("1)", "0.45)"));
-      g.addColorStop(1, "rgba(0,0,0,0)");
+      let sprite = glowSprites.get(color);
+      if (!sprite) {
+        sprite = document.createElement("canvas");
+        sprite.width = sprite.height = 128;
+        const sctx = sprite.getContext("2d")!;
+        const g = sctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+        g.addColorStop(0, color);
+        g.addColorStop(0.25, color.replace("1)", "0.45)"));
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        sctx.fillStyle = g;
+        sctx.fillRect(0, 0, 128, 128);
+        glowSprites.set(color, sprite);
+      }
       ctx.save();
       ctx.globalAlpha = a;
       ctx.globalCompositeOperation = "lighter";
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      ctx.drawImage(sprite, x - r, y - r, r * 2, r * 2);
       ctx.restore();
     };
 
@@ -146,29 +159,36 @@ export function GenerativeField({ kind, seedKey, still }: { kind: FieldKind; see
 
       if (kind === "waves" || kind === "storm") {
         const rows = 26;
+        /* Point spacing scales with width: the curve is a smooth sine,
+           so ~160 points per row draws the identical line as 320+ did
+           on a laptop, at half the trig + path cost. Clip once for the
+           intro reveal instead of save/clip/restore per row. */
+        const step = Math.max(6, w / 160);
+        ctx.save();
+        if (easeIntro < 1) { ctx.beginPath(); ctx.rect(0, 0, w * easeIntro, h); ctx.clip(); }
         for (let i = 0; i < rows; i++) {
           const p = i / (rows - 1);
           const yBase = h * (0.34 + p * 0.62);
           const amp = (kind === "storm" ? 26 : 15) * (0.35 + p);
-          const hueMix = p;
+          const phaseA = time * 0.55 + p * 3.4;
+          const phaseB = -time * 0.35 + p * 6;
           ctx.beginPath();
-          for (let x = -10; x <= w + 10; x += 6) {
+          for (let x = -10; x <= w + 10; x += step) {
             const u = x / w;
+            const envelope = Math.sin(u * Math.PI);
             const y = yBase
-              + Math.sin(u * 5.2 + time * 0.55 + p * 3.4) * amp * Math.sin(u * Math.PI)
-              + Math.sin(u * 11 - time * 0.35 + p * 6) * amp * 0.32 * Math.sin(u * Math.PI);
+              + Math.sin(u * 5.2 + phaseA) * amp * envelope
+              + Math.sin(u * 11 + phaseB) * amp * 0.32 * envelope;
             if (x === -10) ctx.moveTo(x, y); else ctx.lineTo(x, y);
           }
           const gold = i % 7 === 3;
           ctx.strokeStyle = gold
             ? `rgba(227,167,47,${0.10 + p * 0.4})`
-            : `rgba(${Math.round(31 + hueMix * 120)},242,${Math.round(166 - hueMix * 40)},${0.06 + p * 0.34})`;
+            : `rgba(${Math.round(31 + p * 120)},242,${Math.round(166 - p * 40)},${0.06 + p * 0.34})`;
           ctx.lineWidth = 1;
-          ctx.save();
-          ctx.beginPath(); ctx.rect(0, 0, w * easeIntro, h); ctx.clip();
           ctx.stroke();
-          ctx.restore();
         }
+        ctx.restore();
         glowOrb(w * 0.24, h * 0.30 + Math.sin(time * 0.7) * 5, 54, "rgba(227,167,47,1)", 0.8 * easeIntro);
         glowOrb(w * 0.80, h * 0.30 + Math.cos(time * 0.6) * 5, 54, "rgba(31,242,166,1)", 0.8 * easeIntro);
       } else if (kind === "rings") {
@@ -283,8 +303,16 @@ export function GenerativeField({ kind, seedKey, still }: { kind: FieldKind; see
     }
     const start = performance.now();
     let frames = 0, slowSince = 0, degraded = false;
+    /* Pause entirely when scrolled off-screen (home hero canvas kept
+       redrawing under the 114-card scroll — pure waste, invisible). */
+    let onScreen = true;
+    const io = new IntersectionObserver(
+      (entries) => { onScreen = entries[0]?.isIntersecting ?? true; },
+      { rootMargin: "80px" },
+    );
+    io.observe(canvas);
     const loop = (now: number) => {
-      if (!document.hidden) draw(now - start);
+      if (!document.hidden && onScreen) draw(now - start);
       frames++;
       if (!degraded && now - start > 2500) {
         const fps = frames / ((now - start) / 1000);
@@ -300,7 +328,7 @@ export function GenerativeField({ kind, seedKey, still }: { kind: FieldKind; see
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); };
   }, [kind, seedKey, still]);
 
   return <canvas ref={ref} className="absolute inset-0 h-full w-full" aria-hidden="true" />;
